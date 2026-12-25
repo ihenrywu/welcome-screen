@@ -1,19 +1,17 @@
 <!doctype html>
 <html>
   <head>
-    <title>Welcome to Ironhack!</title>
+    <title>Welcome, YouYu!</title>
     <link rel="stylesheet" href="src/main.css">
   </head>
   <body>
     <main role="main">
-      <h1>Ironhack</h1>
-
+      <div class="christmas-icon">🎄</div>
       <h2>
-        Welcome to Ironhack!
-        <small>Your home base for this coding adventure.</small>
+        Welcome, YouYu!
+        <small>Merry Christmas &amp; Happy Holidays</small>
       </h2>
     </main>
-
 
     <video autoplay loop muted poster="src/media/background-video-poster.jpg">
       <source src="src/media/background-video.webm" type="video/webm">
@@ -21,5 +19,20 @@
     </video>
 
     <div class="video-overlay"></div>
+    <div class="snow" id="snow"></div>
+    <script>
+      const snow = document.getElementById('snow');
+      for (let i = 0; i < 40; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = ['❄', '❅', '❆'][i % 3];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (0.8 + Math.random() * 1.4) + 'em';
+        flake.style.animationDuration = (6 + Math.random() * 10) + 's';
+        flake.style.animationDelay = (Math.random() * 10) + 's';
+        flake.style.opacity = 0.4 + Math.random() * 0.5;
+        snow.appendChild(flake);
+      }
+    </script>
   </body>
 </html>
